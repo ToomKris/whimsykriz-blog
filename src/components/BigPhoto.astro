@@ -1,0 +1,41 @@
+---
+// Opens a post's photos big when they are clicked. Arrows go through them, Esc closes.
+---
+<dialog class="big-photo" aria-label="Photo">
+  <img alt="" />
+  <button type="button" class="close" aria-label="Close">×</button>
+  <button type="button" class="back" aria-label="Previous photo">‹</button>
+  <button type="button" class="next" aria-label="Next photo">›</button>
+</dialog>
+<script>
+  const box = document.querySelector<HTMLDialogElement>('.big-photo')!;
+  const big = box.querySelector('img')!;
+  const photos = [...document.querySelectorAll<HTMLImageElement>('.post img')].filter((p) => !box.contains(p) && !p.closest('a'));
+  let at = 0;
+  const show = (i: number) => {
+    at = (i + photos.length) % photos.length;
+    big.src = photos[at].src;
+    big.alt = photos[at].alt;
+  };
+  photos.forEach((photo, i) => {
+    photo.tabIndex = 0;
+    photo.setAttribute('role', 'button');
+    photo.classList.add('opens');
+    const open = () => { show(i); box.showModal(); };
+    photo.addEventListener('click', open);
+    photo.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); }
+    });
+  });
+  if (photos.length < 2) box.querySelectorAll<HTMLElement>('.back, .next').forEach((b) => (b.hidden = true));
+  box.querySelector('.back')!.addEventListener('click', () => show(at - 1));
+  box.querySelector('.next')!.addEventListener('click', () => show(at + 1));
+  box.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowLeft') show(at - 1);
+    if (e.key === 'ArrowRight') show(at + 1);
+  });
+  // A click anywhere except the photo and the arrows closes it.
+  box.addEventListener('click', (e) => {
+    if (e.target === box || (e.target as Element).matches('.close')) box.close();
+  });
+</script>

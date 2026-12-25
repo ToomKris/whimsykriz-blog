@@ -21,10 +21,11 @@ We cooked a lot: hamburgers, hot dogs and chicken. If you're not scared of the d
 
 Find it here: [hekso.ee](https://www.hekso.ee)
 
-<div class="photos three">
+<div class="collage">
 <img src="/uploads/treehouse-terrace.jpg" alt="Looking down at a wooden terrace between tall trees, with someone resting in a chair in the sun" />
 <img src="/uploads/treehouse-pond.jpg" alt="A hammock between the trees and a pink swim ring on the wooden path by the pond" />
 <img src="/uploads/treehouse-sauna.jpg" alt="A small sauna with see-through walls in the forest, with a bathrobe hanging outside" />
+<i style="--dot:var(--blue)"></i><i style="--dot:var(--gold)"></i><i style="--dot:var(--green)"></i><i style="--dot:var(--coral)"></i>
 </div>
 
 ## Watch the video

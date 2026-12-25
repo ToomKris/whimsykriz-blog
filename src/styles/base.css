@@ -56,7 +56,16 @@ header { position: relative; display: flex; flex-wrap: wrap; align-items: center
 .post > .topic { margin: 0 0 6px; font-size: 16px; }
 .post > .photo { margin: 24px 0 30px; }
 .post h1 + p { margin-top: 16px; }
-.post > .photos { margin: 30px 0; }
+.post > .collage { margin: 36px 0; }
+.opens { cursor: zoom-in; }
+.big-photo { width: 100vw; height: 100dvh; max-width: none; max-height: none; padding: 0; border: 0; background: none; }
+.big-photo::backdrop { background: rgb(0 0 0 / .88); }
+.big-photo img { position: absolute; inset: 0; margin: auto; max-width: min(100vw - 24px, 1080px); max-height: calc(100dvh - 24px); border-radius: 16px; }
+.big-photo button { position: absolute; width: 48px; height: 48px; padding: 0; border: 0; border-radius: 50%; background: var(--coral); color: var(--black); font-size: 30px; line-height: 1; cursor: pointer; }
+.big-photo .close { top: 16px; right: 16px; }
+.big-photo .back, .big-photo .next { top: calc(50% - 24px); }
+.big-photo .back { left: 16px; }
+.big-photo .next { right: 16px; }
 .post > .links { margin-top: 14px; }
 .post h2 { font-size: 27px; margin: 36px 0 8px; }
 .post h3 { font-size: 22px; margin: 28px 0 6px; }

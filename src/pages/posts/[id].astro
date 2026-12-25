@@ -1,6 +1,7 @@
 ---
 import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
+import BigPhoto from '../../components/BigPhoto.astro';
 import Dot from '../../components/Dot.astro';
 import ListBox from '../../components/ListBox.astro';
 import Photo from '../../components/Photo.astro';
@@ -27,4 +28,5 @@ const { title, handwritten, topic, date, cover } = post.data;
     </nav>
     <ListBox />
   </article>
+  <BigPhoto />
 </Base>
