@@ -73,10 +73,19 @@ const showForm = Boolean(site.signupForm) || import.meta.env.PUBLIC_PREVIEW === 
           note.textContent = 'One moment...';
           try {
             const reply = await fetch(form.getAttribute('action'), { method: 'POST', body: new URLSearchParams(new FormData(form)) });
-            if (!(await reply.json()).ok) throw new Error('refused');
-            form.reset();
-            window.sparkle(button, 24);
-            note.textContent = "Thank you! You're on the list.";
+            const { ok } = await reply.json();
+            if (!ok) throw new Error('refused');
+            if (ok === 'already') {
+              const email = document.getElementById('email');
+              document.getElementById('email-note').textContent = 'This email is already on the list.';
+              email.setAttribute('aria-invalid', 'true');
+              email.focus();
+              note.textContent = '';
+            } else {
+              form.reset();
+              window.sparkle(button, 24);
+              note.textContent = "Thank you! You're on the list.";
+            }
           } catch {
             note.textContent = "That didn't work. Check your email address and try again.";
           }
