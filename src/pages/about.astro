@@ -1,0 +1,12 @@
+---
+import Base from '../layouts/Base.astro';
+import Title from '../components/Title.astro';
+import site from '../data/site.json';
+---
+<Base title="About">
+  <article class="post">
+    <h1><Title title="About" /></h1>
+    {site.aboutPhoto ? <img class="photo" src={site.aboutPhoto} alt="" /> : <div class="photo" style="background:#4f3235">your photo</div>}
+    {site.about.split(/\n\s*\n/).map((p) => <p>{p}</p>)}
+  </article>
+</Base>

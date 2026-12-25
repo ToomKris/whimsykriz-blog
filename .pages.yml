@@ -1,0 +1,47 @@
+# Sets up the writing screen at https://app.pagescms.org
+media:
+  input: public/uploads
+  output: /uploads
+  categories: [image]
+  rename: safe
+
+content:
+  - name: posts
+    label: Blog posts
+    type: collection
+    path: src/content/posts
+    filename: '{primary}.md'
+    view:
+      fields: [title, topic, date, draft]
+      primary: title
+      sort: [date, title]
+      search: [title, topic]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - { name: title, label: Title, type: string, required: true }
+      - { name: handwritten, label: Handwritten word (leave empty for the last word), type: string }
+      - { name: date, label: Date, type: date, required: true }
+      - name: topic
+        label: Topic
+        type: select
+        required: true
+        options:
+          values: [Wellness, Fitness, Cats, My life, Travel, Food]
+      - { name: cover, label: Main photo, type: image }
+      - { name: coverAlt, label: Describe the photo for people who can't see it, type: string }
+      - { name: draft, label: Draft (keep off the blog), type: boolean }
+      - { name: body, label: Your post, type: rich-text }
+
+  - name: site
+    label: About page and links
+    type: file
+    path: src/data/site.json
+    format: json
+    fields:
+      - { name: name, label: Blog name, type: string, required: true }
+      - { name: about, label: About page (blank line starts a new paragraph), type: text }
+      - { name: aboutPhoto, label: About page photo, type: image }
+      - { name: tiktok, label: TikTok link, type: string }
+      - { name: instagram, label: Instagram link, type: string }

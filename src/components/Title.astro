@@ -1,0 +1,7 @@
+---
+// Shows a title with one handwritten word, like the logo.
+const { title, handwritten } = Astro.props;
+const word = handwritten && title.includes(handwritten) ? handwritten : title.trim().split(/\s+/).pop()!;
+const at = title.lastIndexOf(word);
+---
+{title.slice(0, at)}<em class="hand">{word}</em>{title.slice(at + word.length)}

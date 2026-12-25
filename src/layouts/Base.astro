@@ -1,0 +1,43 @@
+---
+import '@fontsource-variable/outfit';
+import '@fontsource/sacramento';
+import '../styles/base.css';
+import Dot from '../components/Dot.astro';
+import site from '../data/site.json';
+import { topics } from '../topics';
+const { title, image, topic, type = 'website' } = Astro.props;
+const full = title ? `${title} | ${site.name}` : site.name;
+const url = new URL(Astro.url.pathname, Astro.site);
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{full}</title>
+    <link rel="canonical" href={url} />
+    <link rel="icon" href="/favicon.png" type="image/png" />
+    <link rel="alternate" type="application/rss+xml" title={site.name} href="/rss.xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta property="og:title" content={title ?? site.name} />
+    <meta property="og:type" content={type} />
+    <meta property="og:url" content={url} />
+    <meta property="og:image" content={new URL(image || '/share.png', Astro.site)} />
+    <meta name="twitter:card" content="summary_large_image" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header>
+      <a class="logo" href="/"><img src="/logo.svg" alt={site.name} /></a>
+      <nav class="menu" aria-label="Topics">
+        {topics.map((t) => <a href={`/topics/${t.slug}/`} aria-current={topic === t.name ? 'page' : undefined}><Dot topic={t.name} />{t.name}</a>)}
+      </nav>
+    </header>
+    <main id="main"><slot /></main>
+    <footer>
+      <a href="/about/">About</a>
+      {site.tiktok && <a href={site.tiktok}>TikTok</a>}
+      {site.instagram && <a href={site.instagram}>Instagram</a>}
+    </footer>
+  </body>
+</html>

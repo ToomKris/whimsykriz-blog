@@ -1,0 +1,11 @@
+---
+import Dot from './Dot.astro';
+import Photo from './Photo.astro';
+import Title from './Title.astro';
+const { post, eager = false } = Astro.props;
+---
+<article class="card">
+  <Photo post={post} eager={eager} />
+  <p class="topic"><Dot topic={post.data.topic} />{post.data.topic}</p>
+  <h2><a href={`/posts/${post.id}/`}><Title title={post.data.title} handwritten={post.data.handwritten} /></a></h2>
+</article>

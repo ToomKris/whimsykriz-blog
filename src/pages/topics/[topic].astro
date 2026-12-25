@@ -1,0 +1,14 @@
+---
+import Base from '../../layouts/Base.astro';
+import Card from '../../components/Card.astro';
+import Title from '../../components/Title.astro';
+import { getPosts } from '../../posts';
+import { topics } from '../../topics';
+export const getStaticPaths = () => topics.map((t) => ({ params: { topic: t.slug }, props: { name: t.name } }));
+const { name } = Astro.props;
+const posts = (await getPosts()).filter((p) => p.data.topic === name);
+---
+<Base title={name} topic={name}>
+  <h1><Title title={name} /></h1>
+  {posts.length ? <div class="grid">{posts.map((p) => <Card post={p} eager />)}</div> : <p class="empty">No posts here yet.</p>}
+</Base>
