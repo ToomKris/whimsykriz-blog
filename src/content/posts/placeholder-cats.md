@@ -3,6 +3,7 @@ title: Your post title
 date: 2026-12-23
 topic: Cats
 placeholder: true
+draft: true
 ---
 
 Your text goes here.

@@ -3,6 +3,7 @@ title: Your post title
 date: 2026-12-21
 topic: Wellness
 placeholder: true
+draft: true
 ---
 
 Your text goes here.

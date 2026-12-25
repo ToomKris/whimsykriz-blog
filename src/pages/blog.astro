@@ -1,38 +1,53 @@
 ---
 import Base from '../layouts/Base.astro';
 import Card from '../components/Card.astro';
-import Dot from '../components/Dot.astro';
+import ComingPosts from '../components/ComingPosts.astro';
 import Title from '../components/Title.astro';
 import { getPosts } from '../posts';
 import { topicOf, topics } from '../topics';
 const posts = await getPosts();
+// Only topics that have a post can be picked.
+const used = topics.filter((t) => posts.some((p) => p.data.topic === t.name));
 ---
 <Base title="Blog">
-  <h1><Title title="Blog" /></h1>
-  <div class="filters" id="filters" role="group" aria-label="Choose a topic">
-    <button type="button" data-topic="" aria-pressed="true">All</button>
-    {topics.map((t) => <button type="button" data-topic={t.slug} aria-pressed="false"><Dot topic={t.name} />{t.name}</button>)}
+  <div class="blog-top">
+    <h1><Title title="Blog" /></h1>
+    {used.length > 1 && <label class="pick">
+      <span class="dot" id="topic-dot"></span>
+      <span class="skip">Choose a topic</span>
+      <select id="topic">
+        <option value="">All topics</option>
+        {used.map((t) => <option value={t.slug} data-dot={t.dot}>{t.name}</option>)}
+      </select>
+    </label>}
   </div>
-  <div class="grid" id="posts">
+  {posts.length > 0 ? <div class="grid magazine" id="posts">
     {posts.map((p) => <div data-topic={topicOf(p.data.topic).slug}><Card post={p} /></div>)}
-  </div>
-  <p class="empty" id="no-posts" role="status" hidden={posts.length > 0}>No posts here yet.</p>
-  <script is:inline>
+  </div> : <ComingPosts />}
+  {used.length > 1 && <script is:inline>
     {
-      const buttons = [...document.querySelectorAll('#filters button')];
+      const pick = document.getElementById('topic');
+      const dot = document.getElementById('topic-dot');
       const cards = [...document.querySelectorAll('#posts > div')];
-      const show = (topic) => {
-        if (!buttons.some((b) => b.dataset.topic === topic)) topic = '';
-        buttons.forEach((b) => b.setAttribute('aria-pressed', b.dataset.topic === topic));
-        cards.forEach((c) => (c.hidden = Boolean(topic) && c.dataset.topic !== topic));
-        document.getElementById('no-posts').hidden = cards.some((c) => !c.hidden);
+      const show = () => {
+        cards.forEach((c) => (c.hidden = Boolean(pick.value) && c.dataset.topic !== pick.value));
+        // The newest post on show is the big one.
+        const big = cards.find((c) => !c.hidden);
+        cards.forEach((c) => c.classList.toggle('big', c === big));
+        const color = pick.selectedOptions[0].dataset.dot;
+        dot.hidden = !color;
+        dot.classList.toggle('ring', color === 'transparent');
+        dot.style.setProperty('--dot', color ?? '');
       };
-      buttons.forEach((b) => b.addEventListener('click', () => {
-        show(b.dataset.topic);
+      pick.addEventListener('change', () => {
+        show();
+        window.sparkle(pick.parentElement);
         // Keeps the choice in the address, so a filtered page can be shared.
-        try { history.replaceState(null, '', b.dataset.topic ? `?topic=${b.dataset.topic}` : location.pathname); } catch {}
-      }));
-      show(new URLSearchParams(location.search).get('topic') ?? '');
+        try { history.replaceState(null, '', pick.value ? `?topic=${pick.value}` : location.pathname); } catch {}
+      });
+      const asked = new URLSearchParams(location.search).get('topic');
+      if ([...pick.options].some((o) => o.value === asked)) pick.value = asked;
+      show();
     }
-  </script>
+  </script>}
 </Base>

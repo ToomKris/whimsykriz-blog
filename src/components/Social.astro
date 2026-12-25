@@ -1,0 +1,9 @@
+---
+// The round social buttons, used in the footer and in the phone menu.
+import SocialIcon from './SocialIcon.astro';
+import site from '../data/site.json';
+const social = [['TikTok', 'tiktok', site.tiktok], ['Instagram', 'instagram', site.instagram], ['YouTube', 'youtube', site.youtube]].filter(([, , href]) => href);
+---
+<nav class="social" aria-label="Social media">
+  {social.map(([label, icon, href]) => <a href={href}><SocialIcon name={icon} /><span>{label}</span></a>)}
+</nav>

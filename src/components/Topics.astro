@@ -1,0 +1,6 @@
+---
+// The six topics in one row.
+import Dot from './Dot.astro';
+import { topics } from '../topics';
+---
+<ul class="topics">{topics.map((t) => <li><Dot topic={t.name} />{t.name}</li>)}</ul>

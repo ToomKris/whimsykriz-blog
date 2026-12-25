@@ -31,9 +31,9 @@
       }
     };
     document.addEventListener('click', (e) => {
-      const spot = e.target.closest('.look, .filters button, .face');
+      const spot = e.target.closest('.look, .face');
       if (!spot) return;
-      window.sparkle(spot.querySelector('.dot') || spot, spot.matches('.face') ? 18 : 10);
+      window.sparkle(spot, spot.matches('.face') ? 18 : 10);
       if (spot.matches('.face')) spot.classList.add('play');
     });
 

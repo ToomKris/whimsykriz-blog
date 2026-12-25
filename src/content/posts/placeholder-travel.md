@@ -3,6 +3,7 @@ title: Your post title
 date: 2026-12-25
 topic: Travel
 placeholder: true
+draft: true
 ---
 
 Your text goes here.

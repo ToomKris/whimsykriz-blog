@@ -1,6 +1,12 @@
 {
   "name": "whimsykriz",
-  "homeLine": "I'm here to bring a little more whimsy to your life.",
+  "homeTitle": "Everyday life deserves more color",
+  "homeLine": "Hi, I'm Kriz. I'm here to bring a little more whimsy to your life.",
+  "homePhotos": [
+    { "photo": "/uploads/about-workout.jpg", "alt": "Kriz taking a mirror photo in workout clothes and white sneakers" },
+    { "photo": "/uploads/about-roses.jpg", "alt": "Kriz in sunglasses holding a huge bouquet of red roses under a blue sky" },
+    { "photo": "/uploads/about-hands.jpg", "alt": "Kriz sitting with eyes closed, surrounded by many reaching hands" }
+  ],
   "aboutTitle": "Hi, I'm Kriz",
   "about": "I'm here to bring a little more whimsy to your life. Everything has become very plain and minimalistic lately, and I think everyday life deserves more color.\n\nHere I share the things that fill my days: wellness, fitness, cats, travel, food and life in between.",
   "aboutPhotos": [

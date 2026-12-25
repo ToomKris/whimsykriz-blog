@@ -1,0 +1,28 @@
+---
+// The full-screen menu on phones, opened by the Menu button in the header.
+import Social from './Social.astro';
+import site from '../data/site.json';
+const { menu, inPage } = Astro.props;
+const dots = ['--coral', '--gold', '--blue', '--green'];
+---
+<button type="button" class="open-menu" id="open-menu" aria-haspopup="dialog">Menu</button>
+<dialog class="phone-menu" id="phone-menu" aria-label="Menu">
+  <div class="bar">
+    <a class="logo" href="/"><img class="for-dark" src="/logo.svg" alt={`${site.name} home`} /><img class="for-light" src="/logo-light.svg" alt={`${site.name} home`} /></a>
+    <button type="button" class="open-menu" id="close-menu">Close</button>
+  </div>
+  <nav aria-label="Main">
+    {menu.map(([label, href]: string[], i: number) => <a href={href} aria-current={inPage(href) ? 'page' : undefined}><span class="dot" style={`--dot:var(${dots[i]});--i:${i}`}></span>{label}</a>)}
+  </nav>
+  <Social />
+</dialog>
+<script is:inline>
+  {
+    const menu = document.getElementById('phone-menu');
+    document.getElementById('open-menu').addEventListener('click', () => menu.showModal());
+    document.getElementById('close-menu').addEventListener('click', () => menu.close());
+    menu.addEventListener('click', (e) => { if (e.target.closest('a')) menu.close(); });
+    // A phone turned sideways can be wide enough for the normal menu.
+    matchMedia('(min-width: 601px)').addEventListener('change', () => menu.close());
+  }
+</script>

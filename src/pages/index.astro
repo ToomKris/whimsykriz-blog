@@ -1,19 +1,37 @@
 ---
 import Base from '../layouts/Base.astro';
 import Card from '../components/Card.astro';
+import ComingPosts from '../components/ComingPosts.astro';
 import ListBox from '../components/ListBox.astro';
+import Title from '../components/Title.astro';
 import { getPosts } from '../posts';
 import site from '../data/site.json';
-const [first, second, third, ...rest] = await getPosts();
+const posts = await getPosts();
+const [first, second, third, ...rest] = posts;
 ---
 <Base>
-  <h1 class="skip">whimsykriz</h1>
-  {site.homeLine && <p class="hello"><strong>Hi, I'm Kriz.</strong> {site.homeLine} <a href="/about/">About me</a></p>}
-  {first && <div class="lead">
-    <Card post={first} eager />
-    <div class="side">{second && <Card post={second} eager />}{third && <Card post={third} eager />}</div>
-  </div>}
-  {rest.length > 0 && <div class="grid">{rest.slice(0, 6).map((p) => <Card post={p} />)}</div>}
-  <p class="all"><a href="/blog/">See all posts</a></p>
-  <ListBox />
+  <div class="hello">
+    <div>
+      <h1><Title title={site.homeTitle} /></h1>
+      <p>{site.homeLine}</p>
+      <div class="links">
+        <a class="button" href="/about/">About me</a>
+        <a class="button gold" href="/community/">Community</a>
+      </div>
+    </div>
+    <div class="collage">
+      {site.homePhotos.slice(0, 3).map((p) => <img src={p.photo} alt={p.alt} />)}
+      <i style="--dot:var(--blue)"></i><i style="--dot:var(--gold)"></i><i style="--dot:var(--green)"></i><i style="--dot:var(--coral)"></i>
+    </div>
+  </div>
+  {first ? <>
+    <h2 class="latest"><Title title="Latest posts" /></h2>
+    <div class:list={['lead', !second && 'alone']}>
+      <Card post={first} />
+      {second && <div class="side"><Card post={second} />{third && <Card post={third} />}</div>}
+    </div>
+    {rest.length > 0 && <div class="grid">{rest.slice(0, 6).map((p) => <Card post={p} />)}</div>}
+    <p class="all"><a href="/blog/">See all posts</a></p>
+    <ListBox />
+  </> : <ComingPosts />}
 </Base>

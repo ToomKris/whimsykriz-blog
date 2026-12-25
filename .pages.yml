@@ -71,7 +71,15 @@ content:
         fields:
           - { name: photo, label: Photo, type: image }
           - { name: alt, label: Describe the photo for people who can't see it, type: string }
+      - { name: homeTitle, label: Homepage title (the last word is handwritten), type: string }
       - { name: homeLine, label: Line about you on the homepage, type: string }
+      - name: homePhotos
+        label: Homepage photos (three)
+        type: object
+        list: true
+        fields:
+          - { name: photo, label: Photo, type: image }
+          - { name: alt, label: Describe the photo for people who can't see it, type: string }
       - { name: communityTitle, label: Community page title, type: string }
       - { name: community, label: Community page text, type: text }
       - { name: digital, label: Digital page text, type: text }
