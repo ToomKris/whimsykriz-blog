@@ -5,20 +5,23 @@
 <script is:inline id="sparkle">
   {
     const calm = matchMedia('(prefers-reduced-motion: reduce)');
-        // A puff of dots and stars from the middle of an element. The sign-up form uses it too.
-    window.sparkle = (from, count = 10) => {
+    // A puff of dots and stars from the middle of an element, or from a point on the screen. The sign-up form uses it too.
+    window.sparkle = (from, count = 10, point) => {
       if (calm.matches) return;
       // Gold wouldn't show on the yellow sign-up box.
-      const colors = ['--coral', from.closest('.join') ? '--white' : '--gold', '--green', '--blue'];
+      const colors = ['--coral', from.closest('.join, .list-box') ? '--white' : '--gold', '--green', '--blue'];
       const r = from.getBoundingClientRect();
-      const reach = 34 + Math.min(r.width, r.height) / 2;
+      const [cx, cy] = point || [r.left + r.width / 2, r.top + r.height / 2];
+      const reach = 34 + (point ? 22 : Math.min(r.width, r.height) / 2);
+      // An open menu or photo covers the rest of the page, so the puff has to be inside it.
+      const layer = document.querySelector('dialog[open]') || document.body;
       for (let i = 0; i < count; i++) {
         const bit = document.createElement('i');
         bit.className = i % 3 ? 'bit' : 'bit star';
         bit.setAttribute('aria-hidden', 'true');
         const size = i % 3 ? 7 + Math.random() * 6 : 18 + Math.random() * 8;
-        bit.style.cssText = `left:${r.left + r.width / 2 - size / 2}px;top:${r.top + r.height / 2 - size / 2}px;width:${size}px;height:${size}px;background:var(${colors[i % 4]})`;
-        document.body.append(bit);
+        bit.style.cssText = `left:${cx - size / 2}px;top:${cy - size / 2}px;width:${size}px;height:${size}px;background:var(${colors[i % 4]})`;
+        layer.append(bit);
         const angle = (i + Math.random() * 0.6) / count * Math.PI * 2;
         const far = reach * (0.75 + Math.random() * 0.6);
         const x = Math.cos(angle) * far;
@@ -31,11 +34,22 @@
       }
     };
     document.addEventListener('click', (e) => {
-      const spot = e.target.closest('.look, .face');
-      if (!spot) return;
-      window.sparkle(spot, spot.matches('.face') ? 18 : 10);
+      const spot = e.target.closest('a, button, .face, .opens');
+      // The sign-up form has its own puff, for when it worked.
+      if (!spot || spot.closest('form')) return;
+      // A keyboard press has no point.
+      const point = e.detail ? [e.clientX, e.clientY] : undefined;
       if (spot.matches('.face')) spot.classList.add('play');
+      const leaves = spot.origin === location.origin && spot.pathname !== location.pathname && !e.ctrlKey && !e.metaKey && !e.shiftKey;
+      // The next page would cut the puff short, so it happens there instead.
+      if (leaves && point) try { return sessionStorage.setItem('confetti', JSON.stringify(point)); } catch {}
+      window.sparkle(spot, spot.matches('.face') ? 18 : 12, point);
     });
+    try {
+      const point = JSON.parse(sessionStorage.getItem('confetti'));
+      sessionStorage.removeItem('confetti');
+      if (point) window.sparkle(document.body, 12, point);
+    } catch {}
 
     // A post's topic dot hops when the post comes into view and when someone points at it.
     const hop = (card, wait = 0) => {
