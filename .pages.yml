@@ -28,7 +28,7 @@ content:
         type: select
         required: true
         options:
-          values: [Wellness, Fitness, Cats, My life, Travel, Food]
+          values: [Fitness, Travel, Food, Kitties, Life]
       - { name: cover, label: Main photo, type: image }
       - { name: coverAlt, label: Describe the photo for people who can't see it, type: string }
       - { name: draft, label: Draft (keep off the blog), type: boolean }

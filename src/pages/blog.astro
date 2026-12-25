@@ -36,7 +36,6 @@ const used = topics.filter((t) => posts.some((p) => p.data.topic === t.name));
         cards.forEach((c) => c.classList.toggle('big', c === big));
         const color = pick.selectedOptions[0].dataset.dot;
         dot.hidden = !color;
-        dot.classList.toggle('ring', color === 'transparent');
         dot.style.setProperty('--dot', color ?? '');
       };
       pick.addEventListener('change', () => {

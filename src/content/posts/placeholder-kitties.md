@@ -1,7 +1,7 @@
 ---
 title: Your post title
-date: 2026-12-20
-topic: My life
+date: 2026-12-23
+topic: Kitties
 placeholder: true
 draft: true
 ---

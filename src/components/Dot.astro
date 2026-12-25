@@ -2,4 +2,4 @@
 import { topicOf } from '../topics';
 const t = topicOf(Astro.props.topic);
 ---
-<span class:list={['dot', { ring: t.dot === 'transparent' }]} style={`--dot:${t.dot}`}></span>
+<span class="dot" style={`--dot:${t.dot}`}></span>
