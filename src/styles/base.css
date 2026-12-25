@@ -71,7 +71,7 @@ header { position: relative; display: flex; flex-wrap: wrap; align-items: center
 /* homepage: a line to remember and three photos, like a scrapbook */
 .hello { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 5vw, 80px); align-items: center; }
 .hello h1 { font-size: clamp(40px, 5.6vw, 88px); line-height: 1.15; }
-.hello p { max-width: 24em; margin: 22px 0 0; font-size: clamp(19px, 1.7vw, 26px); line-height: 1.5; }
+.hello p { max-width: 24em; margin: 34px 0 0; font-size: clamp(19px, 1.7vw, 26px); line-height: 1.5; }
 .collage { position: relative; aspect-ratio: 1.12; }
 .collage img { position: absolute; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 16px; border: 6px solid var(--back); }
 .collage img:nth-of-type(1) { width: 47%; left: 27%; top: 0; z-index: 1; }
