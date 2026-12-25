@@ -77,6 +77,7 @@ content:
       - { name: digital, label: Digital page text, type: text }
       - { name: tiktok, label: TikTok link, type: string }
       - { name: instagram, label: Instagram link, type: string }
+      - { name: youtube, label: YouTube link, type: string }
       - { name: signupForm, label: Email list address (from Google), type: string }
       - { name: cloudflareToken, label: Cloudflare statistics code, type: string }
       - { name: googleAnalytics, label: Google Analytics ID (starts with G-), type: string }

@@ -92,6 +92,7 @@ button, input { font: inherit; color: inherit; }
 .button { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 24px; border: 0; border-radius: 24px; background: var(--coral); color: var(--black); font-weight: 500; text-decoration: none; cursor: pointer; }
 .button.blue { background: var(--blue-deep); color: var(--white); }
 .button.gold { background: var(--gold); }
+.button.green { background: var(--green); }
 .button:hover { filter: brightness(1.1); }
 .button.blue:hover { filter: brightness(.9); }
 .photos { display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(12px, 1.6vw, 28px); margin-top: clamp(28px, 4vw, 64px); }

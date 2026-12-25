@@ -48,6 +48,7 @@ const inPage = (href: string) => Astro.url.pathname === href || (href === '/blog
       <nav aria-label="Social and policies">
         {site.tiktok && <a href={site.tiktok}>TikTok</a>}
         {site.instagram && <a href={site.instagram}>Instagram</a>}
+        {site.youtube && <a href={site.youtube}>YouTube</a>}
         <a href="/cookies/">Cookie policy</a>
         {asksForCookies && <button type="button" id="cookie-settings">Cookie settings</button>}
       </nav>
