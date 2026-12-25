@@ -5,6 +5,7 @@ import '../styles/base.css';
 import CookieChoice from '../components/CookieChoice.astro';
 import Logo from '../components/Logo.astro';
 import LookButton from '../components/LookButton.astro';
+import SocialIcon from '../components/SocialIcon.astro';
 import Sparkle from '../components/Sparkle.astro';
 import site from '../data/site.json';
 import { asksForCookies } from '../cookies';
@@ -12,6 +13,7 @@ const { title, image, type = 'website', hidden = false } = Astro.props;
 const full = title ? `${title} | ${site.name}` : site.name;
 const url = new URL(Astro.url.pathname, Astro.site);
 const menu = [['About', '/about/'], ['Community', '/community/'], ['Blog', '/blog/'], ['Digital', '/digital/']];
+const social = [['TikTok', 'tiktok', site.tiktok], ['Instagram', 'instagram', site.instagram], ['YouTube', 'youtube', site.youtube]].filter(([, , href]) => href);
 const inPage = (href: string) => Astro.url.pathname === href || (href === '/blog/' && Astro.url.pathname.startsWith('/posts/'));
 ---
 <!doctype html>
@@ -45,13 +47,15 @@ const inPage = (href: string) => Astro.url.pathname === href || (href === '/blog
     <footer>
       <a class="logo" href="/"><img class="for-dark" src="/logo.svg" alt={`${site.name} home`} /><img class="for-light" src="/logo-light.svg" alt={`${site.name} home`} /></a>
       <nav aria-label="Footer">{menu.map(([label, href]) => <a href={href}>{label}</a>)}</nav>
-      <nav aria-label="Social and policies">
-        {site.tiktok && <a href={site.tiktok}>TikTok</a>}
-        {site.instagram && <a href={site.instagram}>Instagram</a>}
-        {site.youtube && <a href={site.youtube}>YouTube</a>}
-        <a href="/cookies/">Cookie policy</a>
-        {asksForCookies && <button type="button" id="cookie-settings">Cookie settings</button>}
-      </nav>
+      <div class="end">
+        <nav class="social" aria-label="Social media">
+          {social.map(([label, icon, href]) => <a href={href}><SocialIcon name={icon} /><span>{label}</span></a>)}
+        </nav>
+        <nav class="policies" aria-label="Cookies">
+          <a href="/cookies/">Cookie policy</a>
+          {asksForCookies && <button type="button" id="cookie-settings">Cookie settings</button>}
+        </nav>
+      </div>
     </footer>
     <Sparkle />
     {asksForCookies && <CookieChoice id={site.googleAnalytics} />}
