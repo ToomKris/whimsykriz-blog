@@ -81,10 +81,12 @@ const showForm = Boolean(site.signupForm) || import.meta.env.PUBLIC_PREVIEW === 
               email.setAttribute('aria-invalid', 'true');
               email.focus();
               note.textContent = '';
+            } else if (ok === 'full') {
+              note.textContent = 'The list has had a lot of sign-ups today. Please try again tomorrow.';
             } else {
               form.reset();
               window.sparkle(button, 24);
-              note.textContent = "Thank you! You're on the list.";
+              note.textContent = 'Almost there! I sent you an email. Click "Yes, add me" in it to join. If you don\'t see it, check your spam.';
             }
           } catch {
             note.textContent = "That didn't work. Check your email address and try again.";

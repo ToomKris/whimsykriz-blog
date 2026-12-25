@@ -1,37 +1,7 @@
 ---
-import Base from '../layouts/Base.astro';
-import Title from '../components/Title.astro';
-import site from '../data/site.json';
+import EmailLink from '../components/EmailLink.astro';
 ---
-<Base title="Unsubscribe" hidden>
-  <div class="soon">
-    <h1><Title title="Leave the list?" handwritten="list?" /></h1>
-    <p id="leave-note" role="status">You won't get any more emails from me. You can join again whenever you like.</p>
-    <div class="links leave"><button type="button" class="button" id="leave">Unsubscribe</button></div>
-  </div>
-  <script is:inline define:vars={{ address: site.signupForm }}>
-    {
-      // The key comes from the link in the email. It stays after the # so it isn't sent to any statistics.
-      const key = location.hash.slice(1);
-      const button = document.getElementById('leave');
-      const note = document.getElementById('leave-note');
-      if (!/^[0-9a-f-]{36}$/.test(key)) {
-        button.hidden = true;
-        note.textContent = 'To unsubscribe, use the link at the bottom of any email from me.';
-      }
-      button.addEventListener('click', async () => {
-        button.disabled = true;
-        note.textContent = 'One moment...';
-        try {
-          const reply = await fetch(address, { method: 'POST', body: new URLSearchParams({ action: 'leave', key }) });
-          if (!(await reply.json()).ok) throw new Error('refused');
-          button.hidden = true;
-          note.textContent = "Done. You're off the list and won't get more emails.";
-        } catch {
-          button.disabled = false;
-          note.textContent = "That didn't work. Please try again in a moment.";
-        }
-      });
-    }
-  </script>
-</Base>
+<EmailLink page="Unsubscribe" title="Leave the list?" button="Unsubscribe" action="leave"
+  text="You won't get any more emails from me. You can join again whenever you like."
+  done="Done. You're off the list and won't get more emails."
+  noKey="To unsubscribe, use the link at the bottom of any email from me." />

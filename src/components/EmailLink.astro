@@ -1,0 +1,39 @@
+---
+// A page opened from an email: one button that sends the key in the link to the email list.
+import Base from '../layouts/Base.astro';
+import Title from './Title.astro';
+import site from '../data/site.json';
+const { page, title, text, button, action, done, noKey } = Astro.props;
+---
+<Base title={page} hidden>
+  <div class="soon">
+    <h1><Title title={title} handwritten="list?" /></h1>
+    <p id="key-note" role="status">{text}</p>
+    <div class="links leave"><button type="button" class="button" id="key-button">{button}</button></div>
+  </div>
+  <script is:inline define:vars={{ address: site.signupForm, action, done, noKey }}>
+    {
+      // The key comes from the link in the email. It stays after the # so it isn't sent to any statistics.
+      const key = location.hash.slice(1);
+      const button = document.getElementById('key-button');
+      const note = document.getElementById('key-note');
+      if (!/^[0-9a-f-]{36}$/.test(key)) {
+        button.hidden = true;
+        note.textContent = noKey;
+      }
+      button.addEventListener('click', async () => {
+        button.disabled = true;
+        note.textContent = 'One moment...';
+        try {
+          const reply = await fetch(address, { method: 'POST', body: new URLSearchParams({ action, key }) });
+          if (!(await reply.json()).ok) throw new Error('refused');
+          button.hidden = true;
+          note.textContent = done;
+        } catch {
+          button.disabled = false;
+          note.textContent = "That didn't work. Please try again in a moment.";
+        }
+      });
+    }
+  </script>
+</Base>
