@@ -1,0 +1,80 @@
+---
+// Asks before loading Google Analytics. Nothing from Google loads until the visitor accepts statistics.
+const { id } = Astro.props;
+---
+<section class="cookies" id="cookies" aria-labelledby="cookies-title" data-ga={id} hidden>
+  <div class="cookies-text">
+    <h2 id="cookies-title">This site uses cookies</h2>
+    <p>They remember your settings and help me see what people enjoy here. If you click "Accept all", Google Analytics can count your visit.</p>
+    <details>
+      <summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-3.9A8.5 8.5 0 1 1 8.4 19L4 20Z" /><path d="M9.8 9.6a2.3 2.3 0 1 1 3.4 2c-.8.4-1.2.9-1.2 1.6M12 16.2v.1" /></svg>How I use cookies</summary>
+      <p>Google Analytics shows which pages people read, roughly where they are and what device they use. It only runs if you accept it. There are no ads.</p>
+    </details>
+    <details>
+      <summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7.5 2.7v5.6c0 4.6-3.1 8-7.5 9.7-4.4-1.7-7.5-5.1-7.5-9.7V5.7L12 3Z" /><path d="M8.8 12l2.3 2.3 4.2-4.5" /></svg>Necessary cookies</summary>
+      <p>These are always on. They remember your answer here and whether you like the dark or light look. They don't track you.</p>
+    </details>
+    <fieldset id="cookie-options" hidden>
+      <legend>Choose what is on</legend>
+      <label><span>Necessary <small>Always on</small></span><input type="checkbox" role="switch" checked disabled /></label>
+      <label><span>Statistics <small>Google Analytics</small></span><input type="checkbox" role="switch" id="cookie-stats" /></label>
+    </fieldset>
+    <div class="cookies-buttons">
+      <button type="button" class="button" data-choice="yes">Accept all</button>
+      <button type="button" class="button" data-choice="no">Reject all</button>
+      <button type="button" class="button quiet" id="cookie-manage">Manage preferences</button>
+      <button type="button" class="button quiet" id="cookie-save" hidden>Save preferences</button>
+    </div>
+  </div>
+  <p class="cookies-end"><a href="/cookies/">Cookie policy</a></p>
+</section>
+<script is:inline>
+  {
+    const box = document.getElementById('cookies');
+    const id = box.dataset.ga;
+    const key = 'cookie-choice';
+    const read = () => { try { return localStorage.getItem(key); } catch { return null; } };
+    const save = (v) => { try { localStorage.setItem(key, v); } catch {} };
+    let loaded = false;
+    const start = () => {
+      if (loaded || !id) return;
+      loaded = true;
+      window[`ga-disable-${id}`] = false;
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function () { window.dataLayer.push(arguments); };
+      window.gtag('consent', 'default', { analytics_storage: 'granted', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
+      window.gtag('js', new Date());
+      window.gtag('config', id, { allow_google_signals: false });
+      const s = document.createElement('script');
+      s.async = true;
+      s.src = `https://www.googletagmanager.com/gtag/js?id=${id}`;
+      document.head.append(s);
+    };
+    const stop = () => {
+      if (id) window[`ga-disable-${id}`] = true;
+      for (const c of document.cookie.split('; ')) {
+        const name = c.split('=')[0];
+        if (/^_ga(_|$)/.test(name)) for (const d of ['', `; domain=${location.hostname}`, `; domain=.${location.hostname}`]) document.cookie = `${name}=; max-age=0; path=/${d}`;
+      }
+    };
+    const options = document.getElementById('cookie-options');
+    const stats = document.getElementById('cookie-stats');
+    const manage = document.getElementById('cookie-manage');
+    const saveButton = document.getElementById('cookie-save');
+    const showOptions = (on) => { options.hidden = !on; manage.hidden = on; saveButton.hidden = !on; };
+    const decide = (choice) => {
+      save(choice);
+      stats.checked = choice === 'yes';
+      box.hidden = true;
+      showOptions(false);
+      if (choice === 'yes') { if (loaded) window[`ga-disable-${id}`] = false; start(); } else stop();
+    };
+    for (const b of box.querySelectorAll('[data-choice]')) b.addEventListener('click', () => decide(b.dataset.choice));
+    manage.addEventListener('click', () => { showOptions(true); stats.focus(); });
+    saveButton.addEventListener('click', () => decide(stats.checked ? 'yes' : 'no'));
+    document.getElementById('cookie-settings').addEventListener('click', () => { box.hidden = false; showOptions(true); stats.focus(); });
+    const choice = read();
+    stats.checked = choice === 'yes';
+    if (choice === 'yes') start(); else if (choice !== 'no') box.hidden = false;
+  }
+</script>

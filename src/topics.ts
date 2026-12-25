@@ -5,6 +5,6 @@ export const topics = [
   { name: 'Cats', slug: 'cats', dot: 'var(--gold)', photo: '#4d3f1c' },
   { name: 'My life', slug: 'my-life', dot: 'var(--coral)', photo: '#1f3d50' },
   { name: 'Travel', slug: 'travel', dot: 'transparent', photo: '#2f4133' },
-  { name: 'Food', slug: 'food', dot: 'var(--white)', photo: '#4f3235' },
+  { name: 'Food', slug: 'food', dot: 'var(--front)', photo: '#4f3235' },
 ];
 export const topicOf = (name: string) => topics.find((t) => t.name === name)!;

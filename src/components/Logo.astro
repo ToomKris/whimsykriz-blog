@@ -1,0 +1,24 @@
+---
+// The header logo, drawn in the page so its dots and smile can move. It reads public/logo.svg.
+import fs from 'node:fs';
+import site from '../data/site.json';
+const svg = fs.readFileSync('public/logo.svg', 'utf8')
+  .replace(/<metadata>[\s\S]*<\/metadata>/, '')
+  .replace(/ xmlns:c2pa="[^"]*"/, '')
+  .replaceAll('"#ffffff"', '"currentColor"')
+  .replace('stroke="#EB8A90"', 'class="smile" pathLength="1" stroke="var(--smile)"')
+  .replace('<svg ', `<svg id="logo" role="img" aria-label="${site.name}" `);
+---
+<Fragment set:html={svg} />
+<script is:inline>
+  {
+    // The dots hop and the smile is drawn on the first page of a visit, and again when someone points at the logo.
+    const logo = document.getElementById('logo');
+    const play = () => logo.classList.add('play');
+    logo.addEventListener('animationend', (e) => { if (e.target.matches('.smile')) logo.classList.remove('play'); });
+    logo.parentElement.addEventListener('pointerenter', play);
+    try {
+      if (!sessionStorage.getItem('hello')) { sessionStorage.setItem('hello', '1'); play(); }
+    } catch { play(); }
+  }
+</script>

@@ -2,19 +2,26 @@
 import '@fontsource-variable/outfit';
 import '@fontsource/sacramento';
 import '../styles/base.css';
-import Dot from '../components/Dot.astro';
+import CookieChoice from '../components/CookieChoice.astro';
+import Logo from '../components/Logo.astro';
+import LookButton from '../components/LookButton.astro';
+import Sparkle from '../components/Sparkle.astro';
 import site from '../data/site.json';
-import { topics } from '../topics';
-const { title, image, topic, type = 'website' } = Astro.props;
+import { asksForCookies } from '../cookies';
+const { title, image, type = 'website', hidden = false } = Astro.props;
 const full = title ? `${title} | ${site.name}` : site.name;
 const url = new URL(Astro.url.pathname, Astro.site);
+const menu = [['About', '/about/'], ['Community', '/community/'], ['Blog', '/blog/'], ['Digital', '/digital/']];
+const inPage = (href: string) => Astro.url.pathname === href || (href === '/blog/' && Astro.url.pathname.startsWith('/posts/'));
 ---
 <!doctype html>
 <html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script is:inline>try { if (localStorage.getItem('look') === 'light') document.documentElement.dataset.look = 'light'; } catch {}</script>
     <title>{full}</title>
+    {hidden && <meta name="robots" content="noindex" />}
     <link rel="canonical" href={url} />
     <link rel="icon" href="/favicon.png" type="image/png" />
     <link rel="alternate" type="application/rss+xml" title={site.name} href="/rss.xml" />
@@ -28,16 +35,25 @@ const url = new URL(Astro.url.pathname, Astro.site);
   <body>
     <a class="skip" href="#main">Skip to content</a>
     <header>
-      <a class="logo" href="/"><img src="/logo.svg" alt={site.name} /></a>
-      <nav class="menu" aria-label="Topics">
-        {topics.map((t) => <a href={`/topics/${t.slug}/`} aria-current={topic === t.name ? 'page' : undefined}><Dot topic={t.name} />{t.name}</a>)}
+      <a class="logo" href="/"><Logo /></a>
+      <nav class="menu" aria-label="Main">
+        {menu.map(([label, href]) => <a href={href} aria-current={inPage(href) ? 'page' : undefined}>{label}</a>)}
       </nav>
+      <LookButton />
     </header>
     <main id="main"><slot /></main>
     <footer>
-      <a href="/about/">About</a>
-      {site.tiktok && <a href={site.tiktok}>TikTok</a>}
-      {site.instagram && <a href={site.instagram}>Instagram</a>}
+      <a class="logo" href="/"><img class="for-dark" src="/logo.svg" alt={`${site.name} home`} /><img class="for-light" src="/logo-light.svg" alt={`${site.name} home`} /></a>
+      <nav aria-label="Footer">{menu.map(([label, href]) => <a href={href}>{label}</a>)}</nav>
+      <nav aria-label="Social and policies">
+        {site.tiktok && <a href={site.tiktok}>TikTok</a>}
+        {site.instagram && <a href={site.instagram}>Instagram</a>}
+        <a href="/cookies/">Cookie policy</a>
+        {asksForCookies && <button type="button" id="cookie-settings">Cookie settings</button>}
+      </nav>
     </footer>
+    <Sparkle />
+    {asksForCookies && <CookieChoice id={site.googleAnalytics} />}
+    {site.cloudflareToken && import.meta.env.PROD && <script is:inline type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={JSON.stringify({ token: site.cloudflareToken })}></script>}
   </body>
 </html>

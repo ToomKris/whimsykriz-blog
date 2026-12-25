@@ -1,7 +1,36 @@
 {
   "name": "whimsykriz",
-  "about": "Your About text goes here.",
-  "aboutPhoto": "",
+  "homeLine": "I'm here to bring a little more whimsy to your life.",
+  "aboutTitle": "Hi, I'm Kriz",
+  "about": "I'm here to bring a little more whimsy to your life. Everything has become very plain and minimalistic lately, and I think everyday life deserves more color.\n\nHere I share the things that fill my days: wellness, fitness, cats, travel, food and life in between.",
+  "aboutPhotos": [
+    {
+      "photo": "/uploads/about-hungary.jpg",
+      "alt": "Kriz smiling in a Ferris wheel cabin above a city at sunset"
+    },
+    {
+      "photo": "/uploads/about-museum.jpg",
+      "alt": "Kriz in a grand museum hall with a whale skeleton overhead"
+    },
+    {
+      "photo": "/uploads/about-hands.jpg",
+      "alt": "Kriz sitting with eyes closed, surrounded by many reaching hands"
+    },
+    {
+      "photo": "/uploads/about-workout.jpg",
+      "alt": "Kriz taking a mirror photo in workout clothes and white sneakers"
+    },
+    {
+      "photo": "/uploads/about-roses.jpg",
+      "alt": "Kriz in sunglasses holding a huge bouquet of red roses under a blue sky"
+    }
+  ],
+  "communityTitle": "Whimsy is better together",
+  "community": "This is a place for people who want a bit more color and play in their days. I'll be hosting events where we can meet, try something new and have fun.\n\nJoin the email list and you'll be the first to know when there's a new event.",
+  "digital": "I'm making tools you can use. They need a little more time.",
   "tiktok": "https://www.tiktok.com/@whimsykriz",
-  "instagram": "https://www.instagram.com/whimsykriz/"
+  "instagram": "https://www.instagram.com/whimsykriz/",
+  "signupForm": "https://script.google.com/macros/s/AKfycbyfiH_BspLeMJcXyQdhGWF7aXCMd3Di1S4bdzUcCry0mflcc6BJYIYgVxWnSj4dCFUr/exec",
+  "cloudflareToken": "90068c680dfa484792c672e418746823",
+  "googleAnalytics": "G-EKHG5FXH1Q"
 }

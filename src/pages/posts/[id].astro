@@ -2,6 +2,7 @@
 import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import Dot from '../../components/Dot.astro';
+import ListBox from '../../components/ListBox.astro';
 import Photo from '../../components/Photo.astro';
 import Title from '../../components/Title.astro';
 import { formatDate, getPosts } from '../../posts';
@@ -16,7 +17,7 @@ const { title, handwritten, topic, date, cover } = post.data;
 ---
 <Base title={title} image={cover} type="article">
   <article class="post">
-    <p class="topic"><Dot topic={topic} /><a href={`/topics/${topicOf(topic).slug}/`}>{topic}</a>, <time datetime={date.toISOString().slice(0, 10)}>{formatDate(date)}</time></p>
+    <p class="topic"><Dot topic={topic} /><a href={`/blog/?topic=${topicOf(topic).slug}`}>{topic}</a>, <time datetime={date.toISOString().slice(0, 10)}>{formatDate(date)}</time></p>
     <h1><Title title={title} handwritten={handwritten} /></h1>
     <Photo post={post} eager />
     <Content />
@@ -24,5 +25,6 @@ const { title, handwritten, topic, date, cover } = post.data;
       {older && <a href={`/posts/${older.id}/`}>Older post</a>}
       {newer && <a href={`/posts/${newer.id}/`}>Newer post</a>}
     </nav>
+    <ListBox />
   </article>
 </Base>

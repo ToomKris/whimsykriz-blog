@@ -20,4 +20,18 @@ const posts = defineCollection({
   }),
 });
 
-export const collections = { posts };
+const events = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/events' }),
+  schema: z.object({
+    title: z.string(),
+    date: z.coerce.date(),
+    time: z.string().nullish(),
+    place: z.string().nullish(),
+    summary: z.string().nullish(),
+    link: z.string().nullish(),
+    draft: z.boolean().nullish(),
+    placeholder: z.boolean().nullish(),
+  }),
+});
+
+export const collections = { posts, events };

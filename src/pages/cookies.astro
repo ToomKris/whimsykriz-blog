@@ -1,0 +1,48 @@
+---
+import Base from '../layouts/Base.astro';
+import Title from '../components/Title.astro';
+import { asksForCookies } from '../cookies';
+import site from '../data/site.json';
+---
+<Base title="Cookie policy">
+  <article class="post">
+    <h1><Title title="Cookie policy" /></h1>
+    <p>Last updated: 25 December 2026</p>
+    <h2>The short version</h2>
+    {asksForCookies
+      ? <p>Necessary cookies and settings are always on, because they remember your choices. Google Analytics cookies count visits, and they are only used if you accept them. There are no ads.</p>
+      : <p>{site.name}.online doesn't set any cookies and has no ads.</p>}
+    <h2>What is a cookie?</h2>
+    <p>A cookie is a small file that a website saves on your phone or computer, for example to remember you or to count visits.</p>
+    <h2>Necessary, always on</h2>
+    <p>These are saved in your browser's storage, which works much like a cookie. They aren't used to track you, and they aren't sent to anyone.</p>
+    <ul>
+      {asksForCookies && <li><strong>cookie-choice</strong> remembers your answer about cookies, so you aren't asked every time.</li>}
+      <li><strong>look</strong> remembers if you switched between dark and light.</li>
+    </ul>
+    <p>They stay until you clear your browser's data for this site.</p>
+    {asksForCookies && <>
+      <h2>Google Analytics, only if you accept</h2>
+      <p>If you choose "Accept all" or turn on Statistics, Google Analytics saves the cookies below. They help count visitors and show which pages people read, roughly where they are and what kind of device they use. The advertising features are turned off.</p>
+      <ul>
+        <li><strong>_ga</strong> tells visitors apart. It lasts up to 2 years.</li>
+        <li><strong>_ga_</strong> followed by an ID remembers your visit. It lasts up to 2 years.</li>
+      </ul>
+      <p>Google handles this information for me, and it may be processed outside the EU. Read <a href="https://policies.google.com/technologies/partner-sites">how Google uses it</a>.</p>
+      <h2>Changing your mind</h2>
+      <p>Choose "Cookie settings" at the bottom of any page. If you turn off Statistics or choose "Reject all", the Google Analytics cookies are deleted.</p>
+    </>}
+    {site.cloudflareToken && <>
+      <h2>Counting visits without cookies</h2>
+      <p>The site also uses Cloudflare Web Analytics to count page views. It doesn't use cookies and isn't used to follow you around the internet. Read <a href="https://www.cloudflare.com/web-analytics/">how it works</a>.</p>
+    </>}
+    <h2>Who hosts this site</h2>
+    <p>The site runs on GitHub Pages. GitHub logs visitors' IP addresses for security. You can read more in <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub's privacy statement</a>.</p>
+    <h2>The email list</h2>
+    <p>If you join the email list, your email address is used to send you events and news. It isn't saved in a cookie. The list is kept in Google Sheets and the emails are sent with Google. Every email has an unsubscribe link, and you can also ask me to delete your address.</p>
+    <h2>Links to other sites</h2>
+    <p>TikTok, Instagram and other sites linked from here have their own cookies and rules. They only apply once you open those sites.</p>
+    <h2>Changes and questions</h2>
+    <p>If this changes, this page will be updated, and you'll be asked before any new optional cookies are set. For questions, send a message on <a href={site.instagram}>Instagram</a>.</p>
+  </article>
+</Base>

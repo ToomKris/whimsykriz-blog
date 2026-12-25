@@ -34,14 +34,49 @@ content:
       - { name: draft, label: Draft (keep off the blog), type: boolean }
       - { name: body, label: Your post, type: rich-text }
 
+  - name: events
+    label: Events
+    type: collection
+    path: src/content/events
+    filename: '{date}-{primary}.md'
+    view:
+      fields: [title, date, place, draft]
+      primary: title
+      sort: [date, title]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - { name: title, label: Event name, type: string, required: true }
+      - { name: date, label: Date, type: date, required: true }
+      - { name: time, label: Time (for example 18:00), type: string }
+      - { name: place, label: Place, type: string }
+      - { name: summary, label: What you'll do, type: text }
+      - { name: link, label: Link for tickets or details, type: string }
+      - { name: draft, label: Draft (keep off the blog), type: boolean }
+
   - name: site
-    label: About page and links
+    label: About, Community and links
     type: file
     path: src/data/site.json
     format: json
     fields:
       - { name: name, label: Blog name, type: string, required: true }
-      - { name: about, label: About page (blank line starts a new paragraph), type: text }
-      - { name: aboutPhoto, label: About page photo, type: image }
+      - { name: aboutTitle, label: About page title, type: string }
+      - { name: about, label: About page text (blank line starts a new paragraph), type: text }
+      - name: aboutPhotos
+        label: About page photos (the first one is the big one)
+        type: object
+        list: true
+        fields:
+          - { name: photo, label: Photo, type: image }
+          - { name: alt, label: Describe the photo for people who can't see it, type: string }
+      - { name: homeLine, label: Line about you on the homepage, type: string }
+      - { name: communityTitle, label: Community page title, type: string }
+      - { name: community, label: Community page text, type: text }
+      - { name: digital, label: Digital page text, type: text }
       - { name: tiktok, label: TikTok link, type: string }
       - { name: instagram, label: Instagram link, type: string }
+      - { name: signupForm, label: Email list address (from Google), type: string }
+      - { name: cloudflareToken, label: Cloudflare statistics code, type: string }
+      - { name: googleAnalytics, label: Google Analytics ID (starts with G-), type: string }

@@ -1,0 +1,38 @@
+---
+import Base from '../layouts/Base.astro';
+import Card from '../components/Card.astro';
+import Dot from '../components/Dot.astro';
+import Title from '../components/Title.astro';
+import { getPosts } from '../posts';
+import { topicOf, topics } from '../topics';
+const posts = await getPosts();
+---
+<Base title="Blog">
+  <h1><Title title="Blog" /></h1>
+  <div class="filters" id="filters" role="group" aria-label="Choose a topic">
+    <button type="button" data-topic="" aria-pressed="true">All</button>
+    {topics.map((t) => <button type="button" data-topic={t.slug} aria-pressed="false"><Dot topic={t.name} />{t.name}</button>)}
+  </div>
+  <div class="grid" id="posts">
+    {posts.map((p) => <div data-topic={topicOf(p.data.topic).slug}><Card post={p} /></div>)}
+  </div>
+  <p class="empty" id="no-posts" role="status" hidden={posts.length > 0}>No posts here yet.</p>
+  <script is:inline>
+    {
+      const buttons = [...document.querySelectorAll('#filters button')];
+      const cards = [...document.querySelectorAll('#posts > div')];
+      const show = (topic) => {
+        if (!buttons.some((b) => b.dataset.topic === topic)) topic = '';
+        buttons.forEach((b) => b.setAttribute('aria-pressed', b.dataset.topic === topic));
+        cards.forEach((c) => (c.hidden = Boolean(topic) && c.dataset.topic !== topic));
+        document.getElementById('no-posts').hidden = cards.some((c) => !c.hidden);
+      };
+      buttons.forEach((b) => b.addEventListener('click', () => {
+        show(b.dataset.topic);
+        // Keeps the choice in the address, so a filtered page can be shared.
+        try { history.replaceState(null, '', b.dataset.topic ? `?topic=${b.dataset.topic}` : location.pathname); } catch {}
+      }));
+      show(new URLSearchParams(location.search).get('topic') ?? '');
+    }
+  </script>
+</Base>

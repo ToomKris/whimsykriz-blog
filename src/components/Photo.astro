@@ -4,4 +4,4 @@ const { post, eager = false } = Astro.props;
 const { cover, coverAlt, topic, placeholder } = post.data;
 ---
 {cover ? <img class="photo" src={cover} alt={coverAlt ?? ''} loading={eager ? 'eager' : 'lazy'} />
-  : <div class="photo" style={`background:${topicOf(topic).photo}`}>{placeholder && 'your photo'}</div>}
+  : <div class="photo" style={`--tile:${topicOf(topic).photo}`}>{placeholder && 'your photo'}</div>}

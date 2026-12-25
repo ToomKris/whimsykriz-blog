@@ -1,0 +1,108 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Event from '../components/Event.astro';
+import Title from '../components/Title.astro';
+import site from '../data/site.json';
+const all = (await getCollection('events', (e) => import.meta.env.DEV || !e.data.draft)).sort((a, b) => +a.data.date - +b.data.date);
+const today = new Date().toISOString().slice(0, 10);
+const isPast = (e: (typeof all)[number]) => e.data.date.toISOString().slice(0, 10) < today;
+const upcoming = all.filter((e) => !isPast(e));
+const past = all.filter(isPast).reverse();
+// The sign-up form appears once the email list is connected (or in a preview build).
+const showForm = Boolean(site.signupForm) || import.meta.env.PUBLIC_PREVIEW === '1';
+---
+<Base title="Community">
+  <div class="split">
+    <div>
+      <h1><Title title={site.communityTitle} /></h1>
+      {site.community.split(/\n\s*\n/).map((p) => <p>{p}</p>)}
+    </div>
+    {showForm && <form class="join" id="join" action={site.signupForm || undefined} method="post">
+      <h2><Title title="Join the list" /></h2>
+      <input type="hidden" name="action" value="join" />
+      <input class="trap" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
+      <label for="email">Your email</label>
+      <input id="email" type="email" name="email" autocomplete="email" aria-describedby="email-note" required />
+      <p class="fix" id="email-note" role="alert"></p>
+      <label class="ok" for="ok"><input id="ok" type="checkbox" required /><span>Yes, email me about events and news. I can unsubscribe at any time.</span></label>
+      <p class="fix" id="ok-note" role="alert"></p>
+      <button class="button">Join the list</button>
+      <p id="join-note" role="status"></p>
+    </form>}
+    {showForm && <script is:inline>
+      {
+        // Stops the form until the address is complete and the box is ticked. The email list checks the address again.
+        const form = document.getElementById('join');
+        const email = document.getElementById('email');
+        const ok = document.getElementById('ok');
+        const show = (box, text) => {
+          document.getElementById(`${box.id}-note`).textContent = text;
+          box.setAttribute('aria-invalid', String(Boolean(text)));
+        };
+        const problem = (v) => {
+          if (!v) return 'Write your email address first.';
+          if (!v.includes('@')) return 'The @ is missing. It should look like name@gmail.com.';
+          if (!/@.+\.[a-z]{2,}$/i.test(v)) return 'The ending is missing. It should look like name@gmail.com.';
+          if (v.length > 200 || !/^[a-z0-9][a-z0-9._%+-]*@[a-z0-9-]+(\.[a-z0-9-]+)*\.[a-z]{2,}$/i.test(v)) return "This address doesn't look right. Check it for spaces or typos.";
+          return '';
+        };
+        form.noValidate = true;
+        form.addEventListener('submit', (e) => {
+          show(email, problem(email.value.trim()));
+          show(ok, ok.checked ? '' : 'Tick this box so I can email you.');
+          const wrong = form.querySelector('[aria-invalid="true"]');
+          if (!wrong) return;
+          e.preventDefault();
+          e.stopImmediatePropagation();
+          document.getElementById('join-note').textContent = '';
+          wrong.focus();
+        });
+        email.addEventListener('input', () => show(email, ''));
+        ok.addEventListener('change', () => show(ok, ''));
+      }
+    </script>}
+    {site.signupForm && <script is:inline>
+      {
+        const form = document.getElementById('join');
+        const note = document.getElementById('join-note');
+        form.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const button = form.querySelector('button');
+          button.disabled = true;
+          note.textContent = 'One moment...';
+          try {
+            const reply = await fetch(form.getAttribute('action'), { method: 'POST', body: new URLSearchParams(new FormData(form)) });
+            if (!(await reply.json()).ok) throw new Error('refused');
+            form.reset();
+            window.sparkle(button, 24);
+            note.textContent = "Thank you! You're on the list.";
+          } catch {
+            note.textContent = "That didn't work. Check your email address and try again.";
+          }
+          button.disabled = false;
+        });
+      }
+    </script>}
+  </div>
+  <section class="events">
+    <h2><Title title="Upcoming events" /></h2>
+    <ul id="upcoming">{upcoming.map((e) => <Event event={e} />)}</ul>
+    <p class="empty" id="no-upcoming" hidden={upcoming.length > 0}>No events planned yet.</p>
+  </section>
+  <section class="events past" id="past-events" hidden={past.length === 0}>
+    <h2><Title title="Past events" /></h2>
+    <ul id="past">{past.map((e) => <Event event={e} />)}</ul>
+  </section>
+  <script is:inline>
+    {
+      // Moves an event to Past once its day is over, without waiting for the blog to be rebuilt.
+      const now = new Date();
+      const today = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+      const list = document.getElementById('upcoming');
+      for (const li of [...list.children]) if (li.dataset.date < today) document.getElementById('past').prepend(li);
+      document.getElementById('no-upcoming').hidden = list.children.length > 0;
+      document.getElementById('past-events').hidden = !document.getElementById('past').children.length;
+    }
+  </script>
+</Base>

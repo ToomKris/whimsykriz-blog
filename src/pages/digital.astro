@@ -1,0 +1,20 @@
+---
+import Base from '../layouts/Base.astro';
+import Title from '../components/Title.astro';
+import site from '../data/site.json';
+---
+<Base title="Digital">
+  <div class="soon">
+    <svg class="face play" viewBox="0 0 460 230" aria-hidden="true">
+      <circle class="eye" cx="150" cy="118" r="30" fill="var(--blue)"/><circle class="eye" cx="310" cy="118" r="30" fill="var(--blue)"/>
+      <g class="toss"><circle cx="232" cy="66" r="19" fill="var(--gold)"/><circle cx="276" cy="30" r="12" fill="var(--coral)"/><circle cx="196" cy="24" r="9" fill="var(--green)"/><circle cx="330" cy="54" r="8" fill="var(--front)"/><circle cx="128" cy="52" r="7" fill="var(--coral)"/></g>
+      <path class="grin" d="M96 170Q230 236 364 164" fill="none" stroke="var(--coral)" stroke-width="15" stroke-linecap="round"/>
+    </svg>
+    <h1><Title title="Coming soon" /></h1>
+    <p>{site.digital}</p>
+    {(site.signupForm || import.meta.env.PUBLIC_PREVIEW === '1') && <>
+      <p>Join the list and I'll tell you when they're ready.</p>
+      <a class="button gold" href="/community/#join">Join the list</a>
+    </>}
+  </div>
+</Base>

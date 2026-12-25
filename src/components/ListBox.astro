@@ -1,0 +1,12 @@
+---
+// The small yellow box that points to the sign-up form on the Community page.
+import Title from './Title.astro';
+import site from '../data/site.json';
+---
+{(site.signupForm || import.meta.env.PUBLIC_PREVIEW === '1') && <aside class="list-box">
+  <div>
+    <h2><Title title="Join the list" /></h2>
+    <p>Be the first to know when there's a new event.</p>
+  </div>
+  <a class="button" href="/community/#join">Join the list</a>
+</aside>}

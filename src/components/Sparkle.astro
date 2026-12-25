@@ -1,0 +1,60 @@
+---
+// Little answers to what a visitor does: a puff of dots and stars, and dots that hop.
+// Nothing here runs for people who have asked their device for less movement.
+---
+<script is:inline id="sparkle">
+  {
+    const calm = matchMedia('(prefers-reduced-motion: reduce)');
+        // A puff of dots and stars from the middle of an element. The sign-up form uses it too.
+    window.sparkle = (from, count = 10) => {
+      if (calm.matches) return;
+      // Gold wouldn't show on the yellow sign-up box.
+      const colors = ['--coral', from.closest('.join') ? '--white' : '--gold', '--green', '--blue'];
+      const r = from.getBoundingClientRect();
+      const reach = 34 + Math.min(r.width, r.height) / 2;
+      for (let i = 0; i < count; i++) {
+        const bit = document.createElement('i');
+        bit.className = i % 3 ? 'bit' : 'bit star';
+        bit.setAttribute('aria-hidden', 'true');
+        const size = i % 3 ? 7 + Math.random() * 6 : 18 + Math.random() * 8;
+        bit.style.cssText = `left:${r.left + r.width / 2 - size / 2}px;top:${r.top + r.height / 2 - size / 2}px;width:${size}px;height:${size}px;background:var(${colors[i % 4]})`;
+        document.body.append(bit);
+        const angle = (i + Math.random() * 0.6) / count * Math.PI * 2;
+        const far = reach * (0.75 + Math.random() * 0.6);
+        const x = Math.cos(angle) * far;
+        const y = Math.sin(angle) * far;
+        bit.animate([
+          { transform: 'scale(.2)', opacity: 1, easing: 'cubic-bezier(.1,.8,.3,1)' },
+          { transform: `translate(${x}px, ${y}px) scale(1) rotate(60deg)`, opacity: 1, offset: 0.5, easing: 'ease-in' },
+          { transform: `translate(${x * 1.1}px, ${y * 1.1 + 16}px) scale(0) rotate(120deg)`, opacity: 0 },
+        ], { duration: 750 + Math.random() * 300 }).finished.finally(() => bit.remove());
+      }
+    };
+    document.addEventListener('click', (e) => {
+      const spot = e.target.closest('.look, .filters button, .face');
+      if (!spot) return;
+      window.sparkle(spot.querySelector('.dot') || spot, spot.matches('.face') ? 18 : 10);
+      if (spot.matches('.face')) spot.classList.add('play');
+    });
+
+    // A post's topic dot hops when the post comes into view and when someone points at it.
+    const hop = (card, wait = 0) => {
+      const dot = card.querySelector('.dot');
+      dot.style.animationDelay = `${wait}ms`;
+      dot.classList.add('hop');
+    };
+    document.addEventListener('animationend', (e) => {
+      if (e.target.matches('.dot.hop')) e.target.classList.remove('hop');
+      if (e.animationName === 'face-smile') e.target.closest('.face').classList.remove('play');
+    });
+    const seen = new IntersectionObserver((list) => list.filter((e) => e.isIntersecting).forEach((e, i) => {
+      seen.unobserve(e.target);
+      hop(e.target, 200 + i * 110);
+    }), { threshold: 0.9 });
+    for (const card of document.querySelectorAll('.card')) {
+      seen.observe(card);
+      card.addEventListener('pointerenter', () => hop(card));
+    }
+    for (const face of document.querySelectorAll('.face')) face.addEventListener('pointerenter', () => face.classList.add('play'));
+  }
+</script>

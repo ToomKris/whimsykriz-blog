@@ -1,0 +1,14 @@
+---
+const { event } = Astro.props;
+const { title, date, time, place, summary, link } = event.data;
+const part = (o: Intl.DateTimeFormatOptions) => date.toLocaleDateString('en-GB', { ...o, timeZone: 'UTC' });
+---
+<li data-date={date.toISOString().slice(0, 10)}>
+  <time class="day" datetime={date.toISOString().slice(0, 10)}>{part({ month: 'short' })}<b>{part({ day: 'numeric' })}</b>{part({ year: 'numeric' })}</time>
+  <div>
+    <h3>{title}</h3>
+    <p class="topic">{[part({ weekday: 'long' }), time, place].filter(Boolean).join(', ')}</p>
+    {summary && <p>{summary}</p>}
+  </div>
+  {link && <a class="button blue" href={link}>Details</a>}
+</li>

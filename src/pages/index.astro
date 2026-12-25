@@ -1,14 +1,19 @@
 ---
 import Base from '../layouts/Base.astro';
 import Card from '../components/Card.astro';
+import ListBox from '../components/ListBox.astro';
 import { getPosts } from '../posts';
+import site from '../data/site.json';
 const [first, second, third, ...rest] = await getPosts();
 ---
 <Base>
   <h1 class="skip">whimsykriz</h1>
+  {site.homeLine && <p class="hello"><strong>Hi, I'm Kriz.</strong> {site.homeLine} <a href="/about/">About me</a></p>}
   {first && <div class="lead">
     <Card post={first} eager />
     <div class="side">{second && <Card post={second} eager />}{third && <Card post={third} eager />}</div>
   </div>}
-  {rest.length > 0 && <div class="grid">{rest.map((p) => <Card post={p} />)}</div>}
+  {rest.length > 0 && <div class="grid">{rest.slice(0, 6).map((p) => <Card post={p} />)}</div>}
+  <p class="all"><a href="/blog/">See all posts</a></p>
+  <ListBox />
 </Base>

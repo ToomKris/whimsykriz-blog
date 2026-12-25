@@ -2,11 +2,20 @@
 import Base from '../layouts/Base.astro';
 import Title from '../components/Title.astro';
 import site from '../data/site.json';
+const [first, ...more] = site.aboutPhotos;
 ---
-<Base title="About">
-  <article class="post">
-    <h1><Title title="About" /></h1>
-    {site.aboutPhoto ? <img class="photo" src={site.aboutPhoto} alt="" /> : <div class="photo" style="background:#4f3235">your photo</div>}
-    {site.about.split(/\n\s*\n/).map((p) => <p>{p}</p>)}
-  </article>
+<Base title="About" image={first?.photo}>
+  <div class="split">
+    <div>
+      <h1><Title title={site.aboutTitle} /></h1>
+      {site.about.split(/\n\s*\n/).map((p) => <p>{p}</p>)}
+      <div class="links">
+        {site.tiktok && <a class="button" href={site.tiktok}>TikTok</a>}
+        {site.instagram && <a class="button gold" href={site.instagram}>Instagram</a>}
+        <a class="button blue" href="/blog/">Read the blog</a>
+      </div>
+    </div>
+    {first && <img class="big" src={first.photo} alt={first.alt} />}
+  </div>
+  {more.length > 0 && <div class:list={['photos', more.length === 3 && 'three']}>{more.map((p) => <img src={p.photo} alt={p.alt} loading="lazy" />)}</div>}
 </Base>
