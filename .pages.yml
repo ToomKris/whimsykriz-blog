@@ -31,6 +31,7 @@ content:
           values: [Fitness, Travel, Food, Kitties, Life]
       - { name: cover, label: Main photo, type: image }
       - { name: coverAlt, label: Describe the photo for people who can't see it, type: string }
+      - { name: textFirst, label: Start with the text (main photo only in the list of posts), type: boolean }
       - { name: draft, label: Draft (keep off the blog), type: boolean }
       - { name: body, label: Your post, type: rich-text }
 

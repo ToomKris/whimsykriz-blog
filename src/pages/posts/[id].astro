@@ -19,7 +19,7 @@ const { title, handwritten, topic, date, cover } = post.data;
   <article class="post">
     <p class="topic"><Dot topic={topic} /><a href={`/blog/?topic=${topicOf(topic).slug}`}>{topic}</a>, <time datetime={date.toISOString().slice(0, 10)}>{formatDate(date)}</time></p>
     <h1><Title title={title} handwritten={handwritten} /></h1>
-    <Photo post={post} eager />
+    {!post.data.textFirst && <Photo post={post} eager />}
     <Content />
     <nav class="more" aria-label="More posts">
       {older && <a href={`/posts/${older.id}/`}>Older post</a>}

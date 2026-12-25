@@ -14,6 +14,8 @@ const posts = defineCollection({
     // The writing screen saves an empty value when no photo is picked.
     cover: z.string().nullish(),
     coverAlt: z.string().nullish(),
+    // The main photo then shows only in the lists of posts, not at the top of the post.
+    textFirst: z.boolean().nullish(),
     draft: z.boolean().nullish(),
     // Marks the empty stand-in posts, which say "your photo" where a photo goes.
     placeholder: z.boolean().nullish(),
